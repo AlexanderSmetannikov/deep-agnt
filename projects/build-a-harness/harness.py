@@ -48,3 +48,9 @@ def tool_specs():
 
 
     return tool_list
+
+
+def format_tests(result):
+    lines = [result["summary"]]
+    lines.extend(f"  {failure}" for failure in result.get("failures", []))
+    return "\n".join(lines)

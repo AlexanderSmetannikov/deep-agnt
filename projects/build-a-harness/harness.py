@@ -106,3 +106,7 @@ def tool_result(block, content, is_error=False):
 
 def system_prompt():
     return "read before changing, to send a file's complete (or whole) contents, to run the tests, and never to change anything under tests/."
+
+
+def open_conversation(task):
+    return [{"role": "user", "content": task}]

@@ -125,3 +125,23 @@ def turn_results(workspace, reply):
             content, is_error = call_tool(workspace, block)
             results.append(tool_result(block, content, is_error))
     return {"role": "user", "content": results}
+
+
+def run_coding_agent(task, model, workspace, max_turns=12):
+    model.system = system_prompt()
+    messages = open_conversation(task)
+
+    for _ in range(max_turns):
+        reply = model.chat(messages, tools=tool_specs())
+        stop_reason = reply.get("stop_reason")
+
+        if stop_reason != "tool_use":
+            text = text_of(reply)
+            if text:
+                return text
+            return f"The model stopped without an answer (stop_reason={stop_reason})."
+
+        messages.append({"role": "assistant", "content": reply["content"]})
+        messages.append(turn_results(workspace, reply))
+
+    return f"Stopped after {max_turns} turns without an answer."

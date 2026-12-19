@@ -110,3 +110,9 @@ def system_prompt():
 
 def open_conversation(task):
     return [{"role": "user", "content": task}]
+
+
+def text_of(reply):
+    blocks = reply.get("content") or []
+    parts = [b["text"] for b in blocks if b.get("type") == "text" and "text" in b]
+    return "\n".join(parts).strip()

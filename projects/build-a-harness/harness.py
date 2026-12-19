@@ -91,3 +91,14 @@ def call_tool(workspace, block):
         return (run_tool(workspace, name, arguments), False)
     except Exception as e:
         return (f"{type(e).__name__}: {e}", True)
+
+
+def tool_result(block, content, is_error=False):
+    result = {
+        "type": "tool_result",
+        "tool_use_id": block["id"],
+        "content": str(content),
+    }
+    if is_error:
+        result["is_error"] = True
+    return result

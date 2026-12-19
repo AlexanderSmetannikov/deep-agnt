@@ -77,3 +77,17 @@ def guard_write(path):
     if path == "tests" or path.startswith("tests/") or "/tests/" in path or path.endswith("/tests"):
         return f"refused: {path} is under tests/, and the tests are not yours to change"
     return None
+
+
+def call_tool(workspace, block):
+    name = block["name"] if isinstance(block, dict) else block.name
+    arguments = block["input"] if isinstance(block, dict) else block.input
+
+    try:
+        if name == "write_file":
+            refusal = guard_write(arguments["path"])
+            if refusal is not None:
+                return (refusal, True)
+        return (run_tool(workspace, name, arguments), False)
+    except Exception as e:
+        return (f"{type(e).__name__}: {e}", True)

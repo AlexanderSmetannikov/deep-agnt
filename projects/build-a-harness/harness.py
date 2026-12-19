@@ -102,3 +102,7 @@ def tool_result(block, content, is_error=False):
     if is_error:
         result["is_error"] = True
     return result
+
+
+def system_prompt():
+    return "read before changing, to send a file's complete (or whole) contents, to run the tests, and never to change anything under tests/."

@@ -116,3 +116,12 @@ def text_of(reply):
     blocks = reply.get("content") or []
     parts = [b["text"] for b in blocks if b.get("type") == "text" and "text" in b]
     return "\n".join(parts).strip()
+
+
+def turn_results(workspace, reply):
+    results = []
+    for block in reply.get("content") or []:
+        if block.get("type") == "tool_use":
+            content, is_error = call_tool(workspace, block)
+            results.append(tool_result(block, content, is_error))
+    return {"role": "user", "content": results}
